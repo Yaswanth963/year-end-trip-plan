@@ -16,7 +16,7 @@
   html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#111}
   button{font:inherit;cursor:pointer}
   #app{display:flex;height:100vh;height:100dvh}
-  #wrap{flex:1;position:relative;min-width:0}
+  #wrap{flex:1;position:relative;min-width:0;overflow:hidden}
   #map{position:absolute;inset:0}
   .hud{position:absolute;z-index:10}
   /* loading */
@@ -157,9 +157,126 @@
     #dock{bottom:8px;padding:6px 8px}
     .spd{display:none}
   }
+
+  /* ---------- intro ---------- */
+  #intro{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(ellipse at top,rgba(232,69,60,.55),rgba(10,20,35,.93) 62%);backdrop-filter:blur(3px);transition:opacity .6s}
+  #intro.hide{opacity:0;pointer-events:none}
+  .icard{position:relative;z-index:2;width:min(520px,92vw);max-height:92vh;overflow:auto;background:rgba(255,255,255,.97);border-radius:22px;padding:30px 28px 22px;box-shadow:0 20px 60px rgba(0,0,0,.45);text-align:center}
+  .istep{display:none;animation:rise .5s ease-out}
+  .istep.on{display:block}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .istep .big{font-size:54px;line-height:1;margin-bottom:8px}
+  .istep h2{margin:6px 0 10px;font-size:26px;line-height:1.2}
+  .istep p{color:#555;font-size:15px;line-height:1.55;margin:0 0 18px}
+  .ibtns{display:flex;flex-direction:column;gap:10px}
+  .ib{border:none;border-radius:14px;padding:13px 16px;font-size:16px;font-weight:700;background:var(--red);color:#fff;transition:transform .15s,box-shadow .15s}
+  .ib:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(232,69,60,.35)}
+  .ib.alt{background:#f1ece0;color:var(--ink)}
+  .ib.alt:hover{box-shadow:0 6px 16px rgba(0,0,0,.12)}
+  .ib.ghost{background:none;color:var(--muted);font-weight:600;font-size:14px;padding:6px}
+  .ib.ghost:hover{box-shadow:none;color:var(--ink)}
+  .idots{display:flex;gap:6px;justify-content:center;margin-top:18px}
+  .idots i{width:8px;height:8px;border-radius:4px;background:#ddd;transition:width .3s}
+  .idots i.on{background:var(--red);width:22px}
+  .ihl{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:0 0 20px}
+  .ihl span{background:#f6f2e8;border-radius:20px;padding:5px 10px;font-size:13px;font-weight:600}
+  .road{position:absolute;left:0;right:0;bottom:5%;height:64px;overflow:hidden;pointer-events:none;z-index:1}
+  .road span{position:absolute;bottom:0;font-size:42px;animation:drive 12s linear infinite;transform:scaleX(-1);filter:drop-shadow(0 6px 4px rgba(0,0,0,.5))}
+  @keyframes drive{from{left:-80px}to{left:105%}}
+  #keyIn{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font-size:15px;margin-bottom:8px;font-family:ui-monospace,monospace}
+  #keyIn:focus{outline:none;border-color:var(--red)}
+  #keyMsg{font-size:13px;min-height:18px;margin-bottom:10px}
+  .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+  .glance div{background:#f6f2e8;border-radius:12px;padding:10px 4px}
+  .glance b{display:block;font-size:21px;color:var(--red)}
+  .glance span{font-size:12px;color:#666}
+  .confetti{position:fixed;top:-40px;font-size:26px;z-index:101;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(112vh) rotate(540deg)}}
+  .toast{position:absolute;z-index:14;top:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 14px;border-radius:10px;font-size:13.5px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.4);animation:rise .4s}
+  /* ---------- chat ---------- */
+  #lyChat{background:var(--red)!important;color:#fff!important;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,69,60,.65)}50%{box-shadow:0 0 0 9px rgba(232,69,60,0)}}
+  #chat{position:absolute;z-index:16;top:12px;right:12px;bottom:12px;width:min(390px,calc(100% - 24px));background:#fff;border-radius:16px;
+    box-shadow:0 10px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;transform:translateX(115%);transition:transform .3s;overflow:hidden}
+  #chat.open{transform:none}
+  #chat .ch{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--ink);color:#fff}
+  #chat .ch b{flex:1;font-size:15px}
+  #chat .ch small{display:block;font-weight:400;font-size:11px;opacity:.7}
+  #chat .ch select{max-width:140px;font-size:11px;border-radius:6px;padding:3px}
+  #chat .ch button{background:none;border:none;color:#fff;font-size:17px;padding:2px 4px}
+  #cmsgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#faf7ef}
+  .msg{max-width:90%;padding:8px 11px;border-radius:14px;font-size:13.5px;line-height:1.5;overflow-wrap:anywhere}
+  .msg.u{align-self:flex-end;background:var(--red);color:#fff;border-bottom-right-radius:4px}
+  .msg.a{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+  .msg.a ul{margin:4px 0;padding-left:18px}
+  .msg.sys{align-self:center;background:#fff4e5;font-size:12.5px;color:#8a5a00;text-align:center}
+  .msg code{background:#f3efe4;border-radius:4px;padding:0 4px}
+  .go{display:inline-block;border:none;background:#ffeaa7;border-radius:10px;padding:2px 8px;margin:2px 2px;font-size:12px;font-weight:700;cursor:pointer;color:var(--ink)}
+  .go:hover{background:#fdcb6e}
+  .typing::after{content:'▍';animation:blink 1s infinite;margin-left:2px}
+  @keyframes blink{50%{opacity:0}}
+  #chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid var(--line);scrollbar-width:thin}
+  #chips button{flex:none;border:1px solid var(--line);background:#fff;border-radius:14px;padding:5px 10px;font-size:12px;white-space:nowrap}
+  #chips button:hover{border-color:var(--red);color:var(--red)}
+  #cform{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}
+  #cin{flex:1;border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:14px;resize:none;font-family:inherit;max-height:90px}
+  #cin:focus{outline:none;border-color:var(--red)}
+  #csend{border:none;background:var(--red);color:#fff;border-radius:12px;padding:0 15px;font-weight:700;font-size:16px}
+  #csend:disabled{opacity:.5}
+  #ckey{padding:9px 12px;background:#fff4e5;font-size:12px;display:none;border-bottom:1px solid #f0dfc0}
+  #ckey input{width:100%;margin:6px 0;padding:7px;border:1px solid #e6d5b8;border-radius:8px;font-family:ui-monospace,monospace}
+  @media (max-width:860px){ #chat{top:0;right:0;bottom:0;width:100%;border-radius:0} .istep h2{font-size:22px} .istep .big{font-size:44px} }
 </style>
 </head>
 <body>
+<div id="intro">
+  <div class="road"><span style="animation-delay:0s">🚂</span><span style="animation-delay:-2.4s">🚌</span><span style="animation-delay:-4.8s">🛵</span><span style="animation-delay:-7.2s">⛴️</span><span style="animation-delay:-9.6s">🛺</span></div>
+  <div class="icard">
+    <div class="istep on" id="s-hero">
+      <div class="big">🎒🌴🌊</div>
+      <h2>Year-end is calling… are you ready?</h2>
+      <p>7 days. Your gang. Misty hill stations, roaring waterfalls, hairpin bends, backwaters and a Kanyakumari sunset — all by train, bus &amp; scooty for about <b id="heroCost">₹12k</b> each.</p>
+      <div class="ihl"><span>⛰ Valparai</span><span>💦 Athirappilly</span><span>🍛 Kozhikode</span><span>🌿 Wayanad</span><span>🍃 Munnar</span><span>🛶 Alleppey</span><span>🌅 Kanyakumari</span></div>
+      <div class="ibtns"><button class="ib" data-go="s-days">I'm ready, let's go! 🙌</button></div>
+    </div>
+    <div class="istep" id="s-days">
+      <div class="big">🗓️</div>
+      <h2>First things first…</h2>
+      <p>Do you have <b>7 days in hand</b>? We roll out of Chennai on a <b>Saturday night</b> and roll back in the <b>Sunday morning</b> after.</p>
+      <div class="ibtns"><button class="ib" id="yesDays">Yes! 7 days are all mine ✅</button><button class="ib alt" data-go="s-drop">Hmm… not really 😬</button></div>
+    </div>
+    <div class="istep" id="s-drop">
+      <div class="big">😢</div>
+      <h2>Uh-oh… dropping from the plan?</h2>
+      <p>The gang leaves without you — no Paragon biryani, no 40 hairpin bends, no sunset selfies on the Varkala cliff.<br><b>Willing to shuffle a few things and make it?</b></p>
+      <div class="ibtns"><button class="ib" id="yesChange">Yes, I'll make it work! 💪</button><button class="ib alt" data-go="s-bye">No, I really can't</button></div>
+    </div>
+    <div class="istep" id="s-bye">
+      <div class="big">🫂</div>
+      <h2>We'll miss you!</h2>
+      <p>No worries — we'll flood the group with photos (and maybe bring back some Kozhikode halwa). If anything changes, your seat is still yours.</p>
+      <div class="ibtns"><button class="ib" id="changedMind">Wait — I changed my mind! 😄</button><button class="ib alt" id="peek">Just let me peek at the plan 👀</button></div>
+    </div>
+    <div class="istep" id="s-key">
+      <div class="big">🤖</div>
+      <h2>Meet your trip buddy</h2>
+      <p>Paste your <b>Groq API key</b> and ask anything — <i>“Where are we on Day 4?”</i>, <i>“How much have we spent so far?”</i>, <i>“What can we skip?”</i>. The key stays in this tab only and is never saved.</p>
+      <input id="keyIn" type="password" placeholder="gsk_…" autocomplete="off" spellcheck="false">
+      <div id="keyMsg"></div>
+      <div class="ibtns"><button class="ib" id="keyGo">Connect &amp; continue 🔑</button><button class="ib ghost" id="keySkip">Skip — continue without AI →</button></div>
+      <p style="font-size:12px;margin:10px 0 0">No key? Create one free at <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a></p>
+    </div>
+    <div class="istep" id="s-go">
+      <div class="big" id="goEmoji">🚀</div>
+      <h2 id="goTitle">You're in! Here's the plan</h2>
+      <div class="glance" id="glance"></div>
+      <p id="goSub"></p>
+      <div class="ibtns"><button class="ib" id="startTrip">▶ Start the journey</button><button class="ib ghost" id="exploreSelf">I'll explore on my own</button></div>
+    </div>
+    <div class="idots" id="idots"></div>
+  </div>
+</div>
 <div id="app">
   <div id="wrap">
     <div id="map"></div>
@@ -173,6 +290,7 @@
       <div class="bar"><i id="bar"></i></div>
     </div>
     <div id="layers" class="hud">
+      <button id="lyChat">💬 Ask AI</button>
       <button id="lySat" class="on">🛰 Satellite</button>
       <button id="lyStreet">🗺 Streets</button>
       <button id="ly3d" class="on">⛰ 3D on</button>
@@ -197,6 +315,14 @@
         <button id="togglePanel">☰ Plan</button>
       </div>
     </div>
+    <div id="chat">
+      <div class="ch"><span style="font-size:22px">🤖</span><b>Trip buddy<small id="cstatus">basic mode</small></b><select id="cmodel" title="AI model"></select><button id="cnew" title="New chat">🧹</button><button id="cclose" title="Close">✕</button></div>
+      <div id="ckey">No AI key connected — I can answer basics (a day's plan, budget, where you are). Paste a Groq key for full answers:
+        <input id="ckeyIn" type="password" placeholder="gsk_…" autocomplete="off"><button class="go" id="ckeyGo">Connect</button> <span id="ckeyMsg"></span></div>
+      <div id="cmsgs"></div>
+      <div id="chips"></div>
+      <form id="cform"><textarea id="cin" rows="1" placeholder="Ask a doubt about the trip…"></textarea><button id="csend" type="submit" title="Send">➤</button></form>
+    </div>
     <div id="summary"><div class="card">
       <h2>Trip complete — back in Chennai 🎉</h2>
       <div id="sumtxt"></div>
@@ -207,6 +333,7 @@
       <h3 style="margin-top:0">How to use</h3>
       ▶ <b>Play</b> to watch the trip; money is deducted at each stop.<br>
       <b>Day chips / timeline slider</b> — jump anywhere.<br>
+      <b>💬 Ask AI</b> — ask the trip buddy anything (where you'll be, budget, skips, alternatives).<br>
       <b>Click a town</b> — what to do, eat, stay there.<br>
       <b>Click a route line</b> — distance, time, cost of that leg.<br>
       <b>👥 Travellers</b> — rooms, scooties &amp; autos are split; per-person cost updates.<br>
@@ -669,7 +796,8 @@ $('lyCam').onclick=toggleFollow;
 $('lyHelp').onclick=()=>$('help').style.display='flex';
 $('togglePanel').onclick=()=>{ $('app').classList.toggle('full'); setTimeout(()=>map.resize(),50); };
 document.addEventListener('keydown',e=>{
-  if(e.target.tagName==='INPUT' && e.target.type==='text') return;
+  if(introOpen || ['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
+  if(e.key==='Escape'){ toggleChat(false); return; }
   if(e.code==='Space'){ e.preventDefault(); $('play').click(); }
   else if(e.code==='ArrowRight') jump(idx+1);
   else if(e.code==='ArrowLeft') jump(idx-1);
@@ -694,12 +822,222 @@ map.on('load',()=>{
   actor.setLngLat(ll('chennai')).addTo(map);
   ready=true; jump(0); setPlaying(false);
   $('caption').innerHTML='Press ▶ Play — or tap a day, town or route line to explore<small>Tip: 👥 changes the group size; ⛰ turns 3D off on slow devices.</small>';
-  const ld=$('loading'); ld.style.opacity=0; setTimeout(()=>ld.remove(),500);
+  const ld=$('loading'); if(ld){ ld.style.opacity=0; setTimeout(()=>ld.remove(),500); }
 });
 setTimeout(()=>{ const ld=$('loading'); if(ld){ ld.style.opacity=0; setTimeout(()=>ld.remove(),500); } },8000);
 
 buildBudget(); buildList(); renderMoney();
 requestAnimationFrame(tick);
+
+// ===================== Knowledge (trip-knowledge.md is loaded at runtime; inline copy is the offline fallback) =====================
+let KNOWLEDGE = /*@@KNOWLEDGE*/"# Trip knowledge — 7-Day South India Budget Loop (Chennai → Chennai)\n\n> This file is the trip buddy's knowledge base. The day-by-day itinerary (times, costs, distances) is generated\n> automatically from the map data; this file adds the context around it. Edit freely and redeploy — the page\n> loads this file on every visit.\n\n## The group & constraints\n- A group of friends from Chennai, year-end trip, **7 days**, no own vehicle.\n- Budget cap **₹15,000 per person** (₹20k absolute max) covering food, stay and travel. Personal shopping excluded. Lower is better.\n- Comfortable with sleeper trains, government buses (TNSTC / KSRTC), rented scooties, autos, ferries.\n- **Ooty is already done** (viewpoints, tea gardens, waterfalls), so it is deliberately skipped. The Nilgiri toy train was not done, but tickets are very hard to get.\n- Overnight journeys are used to save hotel nights: 3 nights on the move (train, bus, train) and 5 hotel nights.\n- Costs in the plan assume **2 people sharing** rooms and scooties. Rooms, scooties and autos are split by group size; per-person items (tickets, food, train/bus fares) are not.\n\n## Route in one line\nChennai → (night train) Coimbatore → Adiyogi → Pollachi → Aliyar Dam → Monkey Falls → 40 hairpins → **Valparai** → Malakkappara forest road → Sholayar → Vazhachal & **Athirappilly Falls** → train to **Kozhikode** → Thamarassery Churam → **Wayanad** (Edakkal, Banasura, Pookode, Lakkidi) → (night bus) Aluva → **Munnar** → **Fort Kochi** → **Alleppey** backwaters → **Varkala** cliff → **Thiruvananthapuram** → Padmanabhapuram → **Kanyakumari** → (night train) Chennai.\n\n## Recommended dates\n- Leave Chennai on a **Saturday night**, return the **Sunday morning** after. This dodges every weekly closure:\n  Edakkal Caves (closed Monday) fall on Tuesday; Mattancherry Palace (closed Friday) and Paradesi Synagogue (closed Friday/Saturday) fall on Thursday; Padmanabhapuram Palace (closed Monday) falls on Saturday.\n- Year-end (Dec) is peak season: book trains the day IRCTC opens (60 days ahead) and stays 3–4 weeks ahead. Munnar, Alleppey and Varkala get crowded around Christmas–New Year; prices can be 20–40% higher.\n- Weather in December: pleasant days, cold early mornings in Valparai and Munnar (10–15 °C) — carry a light jacket.\n\n## Highlights by type\n- **Hill stations:** Valparai (quiet, misty tea estates), Munnar (Eravikulam, Top Station), Wayanad.\n- **Waterfalls:** Monkey Falls, Vazhachal, Athirappilly (\"Niagara of India\"), Cheeyappara & Valara (roadside).\n- **Road trips / ghats:** 40 hairpins Aliyar → Valparai, Malakkappara–Athirappilly rainforest road (elephants common), Thamarassery Churam (9 hairpins), Aluva → Munnar via Neriamangalam.\n- **Water:** Aliyar & Banasura reservoirs, Pookode Lake, Kochi harbour ferry, Alleppey canals by canoe, Vivekananda Rock ferry.\n- **Beaches:** Kozhikode, Alleppey, Varkala cliff, Kanyakumari (Triveni Sangamam).\n- **Heritage:** Adiyogi, Edakkal Caves (Neolithic petroglyphs), Fort Kochi & Mattancherry, Padmanabhaswamy Temple, Padmanabhapuram Palace, Vivekananda Rock & Thiruvalluvar Statue (glass bridge).\n\n## Food guide (decent, budget-friendly)\n- Coimbatore: ghee podi idli, filter coffee (Annapoorna / Sree Annapoorna). Pollachi: tender coconut, Kongunadu meals.\n- Valparai: simple parotta–kurma, hot tea from the estates.\n- Athirappilly: Kerala meals with fish fry at roadside hotels.\n- Kozhikode (food capital of Malabar): Paragon or Rahmath biryani, Kozhikode halwa on SM Street, sulaimani tea, kallummakkaya (mussels) if in season.\n- Wayanad: puttu–kadala breakfast, Malabar meals, bamboo-rice payasam.\n- Munnar: appam with stew, fresh Munnar tea and homemade chocolates.\n- Fort Kochi / Mattancherry: Kayees biryani, Kashi Art Café, fresh seafood by the fishing nets (pick fish, they cook it — agree the price first).\n- Alleppey: karimeen pollichathu (pearl spot in banana leaf), toddy-shop style fish curry & kappa.\n- Varkala: cliff-top cafés — seafood, continental breakfasts; pricier than the rest of the trip.\n- Thiruvananthapuram: Kerala breakfast near East Fort.\n- Kanyakumari: simple South-Indian meals; pack dinner for the train.\n- Vegetarian? Every stop has pure-veg \"meals\" restaurants (Saravana-style, Indian Coffee House in Kerala towns) at ₹100–150 a meal.\n\n## Places to skip if tired or short on time (in order)\n1. **Padmanabhapuram Palace (Day 7)** — skip it to reach Kanyakumari earlier and relax; saves ~2 h and ₹100.\n2. **Adiyogi detour (Day 1)** — go straight Coimbatore → Pollachi; saves ~3 h and you reach Valparai with more daylight.\n3. **Nallamudi sunrise (Day 2)** — sleep in instead; saves ₹200.\n4. **Tea Museum (Day 4)** — skip if you have seen tea factories in Ooty; saves ₹125.\n5. **Pookode Lake (Day 3)** — fine but ordinary; Lakkidi viewpoint next to it is the better stop.\nNever skip: Athirappilly, Thamarassery Churam ride, Eravikulam/Top Station, Fort Kochi, Alleppey canoe, Varkala sunset, Vivekananda Rock.\n\n## Alternatives & swaps\n- **Instead of Valparai:** Kodaikanal is not on this route — Valparai is the best hill stop between Coimbatore and Kerala.\n- **Wayanad swaps:** Soochipara Falls (if Edakkal is full), Kuruva Island (bamboo rafting; daily cap, closed in monsoon), Chembra Peak (needs forest permit, start by 7 AM), Muthanga Wildlife Sanctuary jeep safari (₹ extra).\n- **Munnar swaps:** Kolukkumalai sunrise jeep (highest tea estate; ~₹2,500 per jeep, shared by 6 — worth it for big groups), Attukad Falls, Lakshmi Hills, Chinnar.\n- **Instead of the canoe in Alleppey:** SWTD public ferry Alleppey → Kottayam (~₹30, 2.5 h, very scenic, ultra-budget) or a 1-night shared houseboat (₹8,000–12,000 per boat, would break the budget unless split by 4+).\n- **Instead of Varkala:** Kovalam (more crowded) or Poovar estuary boat ride (₹ extra).\n- **Toy train:** if you still want it, take the Nilgiri Express to Mettupalayam and the 07:10 Nilgiri Mountain Railway to Coonoor, then bus to Coimbatore — costs Day 1 (skip Adiyogi, Aliyar, Monkey Falls).\n- **If you have 1 extra day:** add a night in Munnar (Kolukkumalai + Attukad) or Wayanad (Kuruva + Chembra).\n- **If you have 1 day less (6 days):** drop Valparai — night train Chennai → Thrissur/Chalakudy, see Athirappilly, then continue from Day 2 evening.\n\n## Rainy-day plan\n- Monkey Falls, Edakkal, Eravikulam and Kuruva can close in heavy rain; ghat roads may be slow. Check status in the morning.\n- Swap outdoor stops for: Kozhikode beach & SM Street, Kochi museums & cafés, Munnar spice gardens, Thiruvananthapuram Napier Museum.\n- Carry ponchos; ask scooty rentals for rain covers or take buses/autos that day.\n\n## Money-saving tips\n- Use **Sleeper** class on both overnight trains (3AC adds ~₹900 per person total).\n- Hostels / dorms in Munnar, Fort Kochi, Alleppey, Varkala cost ₹500–700 per bed — cheaper than a double for odd group sizes.\n- Eat the main meal at lunch (\"meals\" are cheapest at lunch); keep dinner light.\n- Rent one scooty for two; in Valparai and Munnar compare with shared jeeps for groups of 4+.\n- Book KSRTC long-distance buses online; ordinary buses are fine and cheaper for short hops.\n- Carry cash — many forest counters, ferries and small eateries are cash or UPI only.\n\n## Upgrade options (if budget allows)\n- 3AC on both night trains (+~₹900/person), AC rooms (+₹500–800/night per room), Kolukkumalai jeep, a short houseboat ride in Alleppey, Kathakali show in Fort Kochi (~₹400), Kalaripayattu show in Munnar (~₹300).\n\n## Practicality & safety notes\n- The plan is practical but **fast-paced**: early starts on most days and one overnight bus (Day 3 → 4). Plan a short nap in Munnar if needed.\n- Riskiest leg: **Valparai → Athirappilly** — few KSRTC buses a day, forest check-posts close ~6 PM. Confirm the time at Valparai bus stand on Day 1 evening. Backup: TNSTC to Malakkappara + KSRTC onwards, or a shared taxi (~₹3,000–3,500 per car).\n- Wildlife: elephants on the Valparai–Athirappilly road and in Wayanad — never stop or get out near them.\n- Scooty: carry original driving licence; helmets for both riders are mandatory in Kerala; avoid ghat roads after dark.\n- Temples: Padmanabhaswamy has a strict dress code (men dhoti and no shirt, women saree or mundu over clothes) and allows only Hindus inside.\n- Emergency: 112 (all-India), Kerala Tourism helpline 1800-425-4747.\n\n## Booking checklist\n1. Trains on IRCTC: Chennai → Coimbatore (Saturday night) and Kanyakumari → Chennai (Day 7, ~17:20).\n2. KSRTC night bus Wayanad (Kalpetta) → Aluva/Ernakulam on online.keralartc.com.\n3. Eravikulam National Park online ticket.\n4. Stays: Valparai, Kozhikode, Munnar, Alleppey, Varkala.\n5. Alleppey canoe — book the evening before via the homestay.\n\n## Not yet decided (to be added later)\n- Exact dates, exact train numbers and timings, exact stay names. Until then, train names in the plan are examples only.\n"/*@@KEND*/;
+fetch('trip-knowledge.md',{cache:'no-store'}).then(r=>r.ok?r.text():null).then(t=>{ if(t && t.length>200) KNOWLEDGE=t; }).catch(()=>{});
+
+// ===================== Intro flow =====================
+let introOpen = true, userStatus = 'in', groqKey = '', groqModels = [];
+const PREF_MODELS = ['llama-3.3-70b-versatile','openai/gpt-oss-120b','meta-llama/llama-4-scout-17b-16e-instruct','openai/gpt-oss-20b','llama-3.1-8b-instant'];
+const INTRO_ORDER = ['s-hero','s-days','s-key','s-go'];
+function istep(id){
+  document.querySelectorAll('.istep').forEach(s=>s.classList.toggle('on',s.id===id));
+  const k = INTRO_ORDER.indexOf({'s-drop':'s-days','s-bye':'s-days'}[id]||id);
+  $('idots').innerHTML = INTRO_ORDER.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('');
+  if(id==='s-key') setTimeout(()=>$('keyIn').focus(),350);
+  if(id==='s-go') fillGlance();
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>istep(b.dataset.go));
+function confetti(){ const em=['🎉','🎊','✨','🌴','🚂','🛵','🥳','🌊'];
+  for(let i=0;i<30;i++){ const s=document.createElement('span'); s.className='confetti'; s.textContent=em[i%em.length];
+    s.style.left=Math.random()*100+'vw'; s.style.animationDuration=(1.8+Math.random()*1.6)+'s'; s.style.animationDelay=(Math.random()*.4)+'s';
+    document.body.appendChild(s); setTimeout(()=>s.remove(),4300); } }
+$('yesDays').onclick=()=>{ userStatus='in'; confetti(); istep('s-key'); };
+$('yesChange').onclick=()=>{ userStatus='changed'; confetti(); istep('s-key'); };
+$('changedMind').onclick=()=>{ userStatus='changed'; confetti(); istep('s-key'); };
+$('peek').onclick=()=>{ userStatus='peeking'; istep('s-key'); };
+
+async function connectKey(key,msgEl){
+  key=(key||'').trim();
+  if(!key){ msgEl.textContent='Paste a key first (it starts with gsk_).'; msgEl.style.color='#d63031'; return false; }
+  msgEl.textContent='Checking key…'; msgEl.style.color='#6b7280';
+  try{
+    const r=await fetch('https://api.groq.com/openai/v1/models',{headers:{Authorization:'Bearer '+key}});
+    if(r.status===401) throw new Error('Groq rejected this key — please check and paste again.');
+    if(!r.ok) throw new Error('Groq returned an error ('+r.status+'). Try again in a moment.');
+    const ids=(await r.json()).data.map(m=>m.id);
+    groqModels=PREF_MODELS.filter(m=>ids.includes(m));
+    if(!groqModels.length) groqModels=ids.filter(id=>!/whisper|tts|guard|playai|orpheus|distil|compound/i.test(id)).slice(0,6);
+    groqKey=key; fillModels(); updateChatKeyUI();
+    msgEl.textContent='✅ Connected! Your trip buddy is ready.'; msgEl.style.color='#00a884';
+    return true;
+  }catch(e){
+    msgEl.textContent='❌ '+(/fetch/i.test(e.message)?'Could not reach Groq (check internet / firewall).':e.message); msgEl.style.color='#d63031';
+    return false;
+  }
+}
+$('keyGo').onclick=async()=>{ $('keyGo').disabled=true; const ok=await connectKey($('keyIn').value,$('keyMsg')); $('keyGo').disabled=false; if(ok) setTimeout(()=>istep('s-go'),700); };
+$('keyIn').onkeydown=e=>{ if(e.key==='Enter') $('keyGo').click(); };
+$('keySkip').onclick=()=>istep('s-go');
+function fillGlance(){
+  const t=totals();
+  $('glance').innerHTML=`<div><b>7</b><span>days · 3 night rides</span></div><div><b>${(t.km/1000).toFixed(1)}k</b><span>km</span></div><div><b>${fmt(t.cost)}</b><span>per person</span></div>`;
+  if(userStatus==='peeking'){ $('goEmoji').textContent='👀'; $('goTitle').textContent="Sneak peek — here's what you'll miss"; }
+  else { $('goEmoji').textContent='🚀'; $('goTitle').textContent= userStatus==='changed' ? "That's the spirit! Here's the plan" : "You're in! Here's the plan"; }
+  $('goSub').innerHTML='Watch the whole trip play out on a 3D map — trains, buses, scooties, stays and every rupee spent.'
+    + (groqKey?'<br>💬 Your trip buddy is online — tap <b>Ask AI</b> any time.':'<br><span style="font-size:13px">Trip buddy runs in basic mode (no AI key).</span>');
+}
+function closeIntro(play){
+  introOpen=false; const el=$('intro'); el.classList.add('hide'); setTimeout(()=>el.remove(),700);
+  chatReset();
+  if(play){ const go=()=>{ jump(0); setPlaying(true); }; if(ready) go(); else map.once('load',()=>setTimeout(go,150)); }
+  setTimeout(()=>toast(groqKey?'💬 Trip buddy is online — tap “Ask AI” for any doubt':'💬 Tap “Ask AI” for quick answers about the plan'),1500);
+}
+$('startTrip').onclick=()=>closeIntro(true);
+$('exploreSelf').onclick=()=>closeIntro(false);
+function toast(t){ const d=document.createElement('div'); d.className='toast'; d.textContent=t; $('wrap').appendChild(d); setTimeout(()=>d.remove(),4500); }
+
+// ===================== Trip buddy chat (fresh on every page load; nothing is stored) =====================
+let chatMsgs=[], chatBusy=false;
+const CHIPS=['Where will we be on Day 4?','How much have we spent so far?',"What can we skip if we're tired?",'Alternatives if it rains?','How to save ₹1,000 more?','Must-try food on this trip?','Which leg is the riskiest?'];
+function fillModels(){ $('cmodel').innerHTML=groqModels.map(m=>`<option value="${m}">${m.replace(/^.*\//,'')}</option>`).join(''); }
+function updateChatKeyUI(){ $('ckey').style.display=groqKey?'none':'block'; $('cmodel').style.display=groqKey?'':'none'; $('cstatus').textContent=groqKey?'AI online · Groq':'basic mode'; }
+function toggleChat(open){ $('chat').classList.toggle('open',open); if(open) setTimeout(()=>$('cin').focus(),300); }
+function esc(s){ return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function md(t){
+  let h=esc(t);
+  h=h.replace(/\[\[day:(\d)\]\]/g,(m,d)=>DAYS[d]?`<button class="go" onclick="chatDay(${d})">📍 ${DAYS[d][0]}</button>`:'');
+  h=h.replace(/\[\[place:([a-z0-9_]+)\]\]/gi,(m,k)=>PL[k]?`<button class="go" onclick="chatPlace('${k}')">📍 ${PL[k][2]}</button>`:'');
+  h=h.replace(/\[\[[^\]]*\]?$/,'');
+  h=h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/^#{1,4}\s*(.+)$/gm,'<b>$1</b>');
+  let out='', inList=false;
+  for(const l of h.split('\n')){
+    const m=l.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/);
+    if(m){ if(!inList){ out+='<ul>'; inList=true; } out+=`<li>${m[1]}</li>`; }
+    else { if(inList){ out+='</ul>'; inList=false; } out+= l.trim()? l+'<br>' : '<br>'; }
+  }
+  if(inList) out+='</ul>';
+  return out.replace(/(<br>){2,}/g,'<br>').replace(/<br>$/,'').replace(/<br><ul>/g,'<ul>');
+}
+function addMsg(role,text){ const d=document.createElement('div'); d.className='msg '+role; d.innerHTML= role==='u'? esc(text) : md(text); $('cmsgs').appendChild(d); $('cmsgs').scrollTop=1e9; return d; }
+window.chatDay=d=>{ jump(dayIdx[d]); setPlaying(true); if(innerWidth<860) toggleChat(false); };
+window.chatPlace=k=>{ setPlaying(false); map.flyTo({center:ll(k),zoom:12.5,pitch:55,duration:1400}); setTimeout(()=>placePopup(k),1450); if(innerWidth<860) toggleChat(false); };
+function chatReset(){
+  chatMsgs=[]; $('cmsgs').innerHTML='';
+  const who = userStatus==='peeking' ? " (I know you said you can't make it — maybe I can change your mind 😉)" : '';
+  addMsg('a', groqKey
+    ? `Hey! 👋 I'm your trip buddy${who}. Ask me anything about the 7-day plan — where you'll be on a day, budget so far, alternatives, what to skip…`
+    : `Hey! 👋 I'm your trip buddy in **basic mode**${who}. I can show a day's plan, the budget so far, where you are now, and quick notes on skips, alternatives, rain, food and saving money. Paste a Groq key above for full answers.`);
+  $('chips').innerHTML=CHIPS.map(c=>`<button type="button">${esc(c)}</button>`).join('');
+  $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>sendChat(b.textContent));
+  updateChatKeyUI();
+}
+function itineraryText(){
+  let out='', d=-1;
+  S.forEach(s=>{
+    if(s.d!==d){ d=s.d; const ds=dayStats(d); out+=`\n### ${DAYS[d][0]} — ${DAYS[d][1]} (${DAYS[d][2]||'arrival'}) | ${ds.km} km, ${hm(ds.mn)} travel, ${fmt(ds.cost)}/person\n`; }
+    if(s.k==='sleep') return;
+    const where = s.k==='move' ? `${from(s)} → ${to(s)}, ${s.dist} km, ~${hm(s.mn)} by ${MODES[s.m].label}` : PL[s.at][2];
+    out+=`- ${s.t} [${s.k}] ${s.ti} (${where})${cp(s)?` ${fmt(cp(s))}`:''}${s.n?` — ${s.n}`:''}\n`;
+  });
+  return out;
+}
+function liveState(){
+  const s=S[idx], t=totals();
+  const where = s.k==='move' ? `travelling ${from(s)} → ${to(s)} by ${MODES[s.m].label}` : `at ${PL[s.at][2]}`;
+  return `- Map animation is at: ${DAYS[s.d][0]} ${s.t} — "${s.ti}" (${where}); ${playing?'playing':'paused'}.
+- Spent so far per person (up to and including this step): ${fmt(spent)}; left vs ₹15,000 cap: ${fmt(CAP-spent)}.
+- Whole-plan total per person: ${fmt(t.cost)} (transport ${fmt(t.cat.transport)}, stay ${fmt(t.cat.stay)}, food ${fmt(t.cat.food)}, tickets ${fmt(t.cat.tickets)}); group of ${people}: ${fmt(t.cost*people)}. Total ${t.km} km.
+- Travellers selected: ${people}.
+- The user answered the "7 days?" question: ${userStatus==='in'?'yes, they have 7 days':userStatus==='changed'?'at first no, then agreed to change plans and join':'cannot join, just peeking — gently encourage them'}.`;
+}
+function sysPrompt(){
+  const places=Object.entries(PL).filter(([k,p])=>p[3]).map(([k,p])=>`${k}=${p[2]}`).join(', ');
+  return `You are "Trip buddy", a friendly, concise assistant for a group of friends going on the 7-day South India budget trip below.
+Answer only about this trip: itinerary, where they'll be when, budget, places, food, transport, stays, alternatives, what to skip, weather, packing, safety. Politely decline unrelated topics.
+Treat the ITINERARY and KNOWLEDGE as the source of truth. If you add general knowledge, say it is approximate and should be verified. Never invent exact train numbers, timings, phone numbers or prices that are not given.
+Style: short (under ~150 words unless asked for detail), bullet points, ₹ with Indian number format, light fun tone, at most one emoji.
+Map links: whenever you mention a specific day, add [[day:N]] (N = 0..8; 0 = departure night). For a specific place you may add [[place:key]] using only these keys: ${places}. They render as buttons — don't explain them.
+
+LIVE STATE:
+${liveState()}
+
+ITINERARY (costs per person for the selected group size):
+${itineraryText()}
+KNOWLEDGE:
+${KNOWLEDGE}`;
+}
+function daySummary(d){
+  const ds=dayStats(d);
+  const items=S.filter(s=>s.d===d && s.k!=='sleep').map(s=>`- ${s.t} ${s.k==='move'?MODES[s.m].e:ACTS[s.k]} ${s.ti}${cp(s)?` (${fmt(cp(s))})`:''}`).join('\n');
+  return `**${DAYS[d][0]} — ${DAYS[d][1]}** ${DAYS[d][2]?'· '+DAYS[d][2]:''}\n${ds.km} km · ${hm(ds.mn)} travel · ${fmt(ds.cost)} per person\n${items}\n[[day:${d}]]`;
+}
+function section(name){
+  const p=KNOWLEDGE.split(/\n## /).find(x=>x.toLowerCase().startsWith(name.toLowerCase()));
+  return p ? `**${p.split('\n')[0]}**\n${p.split('\n').slice(1).join('\n').trim()}` : "I couldn't find that in the trip notes.";
+}
+function offlineAnswer(q){
+  const l=q.toLowerCase();
+  const m=l.match(/\bday\s*(\d)\b|\bd(\d)\b/) ; const dn = m ? +(m[1]||m[2]) : (/night\s*0|departure/.test(l)?0:null);
+  if(dn!==null && DAYS[dn]) return daySummary(dn);
+  if(/where|right now|current/.test(l)){ const s=S[idx]; return `Right now the map is at **${DAYS[s.d][0]}, ${s.t}** — ${s.ti}. [[day:${s.d}]]`; }
+  if(/budget|spent|spend|cost|money|expens|total|₹|rupee/.test(l) && !/save|cheap/.test(l)){ const t=totals();
+    return `**Spent so far:** ${fmt(spent)} per person (up to ${DAYS[S[idx].d][0]} ${S[idx].t}).\n**Whole plan:** ${fmt(t.cost)} per person for ${people} — ${t.cost<=CAP?fmt(CAP-t.cost)+' under':fmt(t.cost-CAP)+' over'} the ₹15k cap.\n- Transport ${fmt(t.cat.transport)}\n- Stay ${fmt(t.cat.stay)}\n- Food ${fmt(t.cat.food)}\n- Tickets & activities ${fmt(t.cat.tickets)}`; }
+  if(/skip|tired|short on time/.test(l)) return section('Places to skip');
+  if(/alternativ|instead|swap|extra day|toy train/.test(l)) return section('Alternatives');
+  if(/rain|monsoon|weather/.test(l)) return section('Rainy-day');
+  if(/food|eat|biryani|veg|restaurant/.test(l)) return section('Food guide');
+  if(/save|cheap|cheaper|reduce/.test(l)) return section('Money-saving');
+  if(/risk|safe|practical|elephant/.test(l)) return section('Practicality');
+  if(/book|ticket|irctc|checklist/.test(l)) return section('Booking checklist');
+  if(/date|when|december|season/.test(l)) return section('Recommended dates');
+  return `I'm in basic mode, so I can answer: a **day's plan** (e.g. "Day 3"), **budget so far**, **where are we now**, and notes on skips, alternatives, rain, food, saving money, risks, booking and dates. Paste a Groq key above for anything else.`;
+}
+async function sendChat(q){
+  q=(q||'').trim(); if(!q || chatBusy) return;
+  $('cin').value=''; addMsg('u',q); chatMsgs.push({role:'user',content:q});
+  if(!groqKey){ const a=offlineAnswer(q); setTimeout(()=>addMsg('a',a),250); chatMsgs.push({role:'assistant',content:a}); return; }
+  chatBusy=true; $('csend').disabled=true;
+  const el=addMsg('a',''); el.classList.add('typing');
+  let text='';
+  try{
+    const res=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',
+      headers:{'Authorization':'Bearer '+groqKey,'Content-Type':'application/json'},
+      body:JSON.stringify({model:$('cmodel').value||groqModels[0],stream:true,temperature:0.4,max_tokens:900,
+        messages:[{role:'system',content:sysPrompt()},...chatMsgs.slice(-10)]})});
+    if(!res.ok){
+      let msg=''; try{ msg=(await res.json()).error?.message||''; }catch(e){}
+      if(res.status===429) throw new Error('Groq rate limit reached — wait a few seconds, or pick a smaller model from the dropdown.');
+      if(res.status===401) throw new Error('Groq rejected the key. Reload the page and paste a valid key.');
+      if(res.status===413) throw new Error("Too long for this model's limit — tap 🧹 for a new chat or switch model.");
+      throw new Error(`Groq error ${res.status}${msg?': '+msg:''}`);
+    }
+    const reader=res.body.getReader(), dec=new TextDecoder(); let buf='';
+    for(;;){
+      const {done,value}=await reader.read(); if(done) break;
+      buf+=dec.decode(value,{stream:true}); const lines=buf.split('\n'); buf=lines.pop();
+      for(const line of lines){
+        const s=line.trim(); if(!s.startsWith('data:')) continue;
+        const d=s.slice(5).trim(); if(d==='[DONE]') continue;
+        try{ const c=JSON.parse(d).choices?.[0]?.delta?.content; if(c){ text+=c; el.innerHTML=md(text); $('cmsgs').scrollTop=1e9; } }catch(e){}
+      }
+    }
+    if(!text.trim()) text='Hmm, I got an empty answer — please ask again.';
+    el.innerHTML=md(text); chatMsgs.push({role:'assistant',content:text});
+  }catch(e){
+    el.className='msg sys'; el.textContent='⚠️ '+(/fetch/i.test(e.message)?'Could not reach Groq — check your internet.':e.message);
+    chatMsgs.pop();
+  }
+  el.classList.remove('typing'); chatBusy=false; $('csend').disabled=false; $('cmsgs').scrollTop=1e9;
+}
+$('lyChat').onclick=()=>toggleChat(!$('chat').classList.contains('open'));
+$('cclose').onclick=()=>toggleChat(false);
+$('cnew').onclick=chatReset;
+$('cform').onsubmit=e=>{ e.preventDefault(); sendChat($('cin').value); };
+$('cin').onkeydown=e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendChat($('cin').value); } };
+$('ckeyGo').onclick=async()=>{ if(await connectKey($('ckeyIn').value,$('ckeyMsg'))) setTimeout(chatReset,600); };
+$('ckeyIn').onkeydown=e=>{ if(e.key==='Enter') $('ckeyGo').click(); };
+
+$('heroCost').textContent = '₹'+(Math.round(totals().cost/500)/2)+'k';
+istep('s-hero'); chatReset();
+if(location.hash==='#map'){ introOpen=false; $('intro').remove(); }   // shortcut for testing: index.html#map
 </script>
 </body>
 </html>
